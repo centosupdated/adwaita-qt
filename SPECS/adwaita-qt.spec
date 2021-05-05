@@ -1,7 +1,7 @@
 
 Name:           adwaita-qt
 Version:        1.2.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        LGPLv2+ and GPLv2+
 Summary:        Adwaita theme for Qt-based applications
 
@@ -79,6 +79,10 @@ make install/fast DESTDIR=%{buildroot}
 
 
 %changelog
+* Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 1.2.1-3
+- Rebuild (binutils)
+  Resolves: bz#1930074
+
 * Fri Apr 16 2021 Jan Grulich <jgrulich@redhat.com> - 1.2.1-2
 - Adwaita-qt5 replaces adwaita-qt
   Resolves: bz#1930074
