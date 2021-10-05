@@ -1,46 +1,96 @@
+
 Name:           adwaita-qt
-Version:        1.0
-Release:        5%{?dist}
-License:        LGPLv2+
+Version:        1.2.1
+Release:        3%{?dist}
+License:        LGPLv2+ and GPLv2+
 Summary:        Adwaita theme for Qt-based applications
 
-Url:            https://github.com/MartinBriza/adwaita-qt
-Source0:        https://github.com/MartinBriza/adwaita-qt/archive/%{version}/adwaita-qt-%{version}.tar.gz
+Url:            https://github.com/FedoraQt/adwaita-qt
+Source0:        https://github.com/FedoraQt/adwaita-qt/archive/%{version}/adwaita-qt-%{version}.tar.gz
 
 BuildRequires:  cmake
+
 BuildRequires:  qt5-qtbase-devel
+BuildRequires:  qt5-qtx11extras-devel
+
+BuildRequires:  libxcb-devel
 
 Obsoletes:      adwaita-qt4 < 1.0-5
 
 Provides:       adwaita-qt-common = %{version}-%{release}
 Obsoletes:      adwaita-qt-common < 1.0-5
 
+Requires:       adwaita-qt5
+
 %description
 Theme to let Qt applications fit nicely into Fedora Workstation
 
-%prep
-%setup -q -n %{name}-%{version}
+# Use -qt5 naming in case we provide -qt6 version in the future
+%package -n adwaita-qt5
+Summary:        Adwaita Qt5 theme
+Requires:       libadwaita-qt5%{?_isa} = %{version}-%{release}
+Provides:       adwaita-qt = %{version}-%{release}
+Obsoletes:      adwaita-qt < 1.2.1
 
+%description -n adwaita-qt5
+Adwaita theme variant for applications utilizing Qt5.
+
+%package -n libadwaita-qt5
+Summary:        Adwaita Qt5 library
+
+%description -n libadwaita-qt5
+%{summary}.
+
+%package -n libadwaita-qt5-devel
+Summary:        Development files for libadwaita-qt5
+Requires:       libadwaita-qt5%{?_isa} = %{version}-%{release}
+
+%description -n libadwaita-qt5-devel
+The libadwaita-qt5-devel package contains libraries and header files for
+developing applications that use libadwaita-qt5.
+
+%prep
+%autosetup -n %{name}-%{version} -p1
 
 %build
-mkdir -p %{_target_platform}
-pushd %{_target_platform}
-%{cmake} ..
-popd
+%{cmake} .
 
-make %{?_smp_mflags} -C %{_target_platform}
-
+%make_build
 
 %install
-make install/fast DESTDIR=%{buildroot} -C %{_target_platform}
+make install/fast DESTDIR=%{buildroot}
 
-
-%files
+%files -n adwaita-qt5
 %doc LICENSE.LGPL2 README.md
 %{_qt5_plugindir}/styles/adwaita.so
 
+%files -n libadwaita-qt5
+%{_libdir}/libadwaitaqt.so.*
+%{_libdir}/libadwaitaqtpriv.so.*
+
+%files -n libadwaita-qt5-devel
+%dir %{_includedir}/AdwaitaQt
+%{_includedir}/AdwaitaQt/*.h
+%dir %{_libdir}/cmake/AdwaitaQt
+%{_libdir}/cmake/AdwaitaQt/*.cmake
+%{_libdir}/pkgconfig/adwaita-qt.pc
+%{_libdir}/libadwaitaqt.so
+%{_libdir}/libadwaitaqtpriv.so
+
 
 %changelog
+* Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 1.2.1-3
+- Rebuild (binutils)
+  Resolves: bz#1930074
+
+* Fri Apr 16 2021 Jan Grulich <jgrulich@redhat.com> - 1.2.1-2
+- Adwaita-qt5 replaces adwaita-qt
+  Resolves: bz#1930074
+
+* Thu Apr 08 2021 Jan Grulich <jgrulich@redhat.com> - 1.2.1-1
+- 1.2.1
+  Resolves: bz#1930074
+
 * Mon May 14 2018 Jan Grulich <jgrulich@redhat.com> - 1.0-5
 - Drop Qt4 variant
 
