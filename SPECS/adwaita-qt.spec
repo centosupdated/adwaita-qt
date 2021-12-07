@@ -1,6 +1,6 @@
 
 Name:           adwaita-qt
-Version:        1.4.0
+Version:        1.4.1
 Release:        1%{?dist}
 License:        LGPLv2+ and GPLv2+
 Summary:        Adwaita theme for Qt-based applications
@@ -74,6 +74,10 @@ developing applications that use libadwaita-qt5.
 %{_libdir}/libadwaitaqtpriv.so
 
 %changelog
+* Tue Nov 16 2021 Jan Grulich <jgrulich@redhat.com> - 1.4.1-1
+- 1.4.1
+  Resolves: bz#2023181
+
 * Wed Aug 25 2021 Jan Grulich <jgrulich@redhat.com> - 1.4.0-1
 - 1.4.0
   Resolves: bz#1968275
